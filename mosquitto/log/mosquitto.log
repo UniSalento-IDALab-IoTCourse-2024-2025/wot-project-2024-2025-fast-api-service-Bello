@@ -1,0 +1,237 @@
+1770047862: mosquitto version 2.0.22 starting
+1770047862: Config loaded from /mosquitto/config/mosquitto.conf.
+1770047862: Opening ipv4 listen socket on port 1883.
+1770047862: Opening ipv6 listen socket on port 1883.
+1770047862: Opening websockets listen socket on port 9001.
+1770047862: mosquitto version 2.0.22 running
+1770047868: New connection from 172.19.0.3:58419 on port 1883.
+1770047868: New client connected from 172.19.0.3:58419 as fridge-api-simple (p2, c1, k60).
+1770048409: New connection from 172.19.0.1:36354 on port 1883.
+1770048409: New client connected from 172.19.0.1:36354 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770048531: Client mqtt-explorer-c0c57098 disconnected.
+1770048542: New connection from 172.19.0.1:37786 on port 1883.
+1770048542: New client connected from 172.19.0.1:37786 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770049663: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770051464: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770053265: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770055066: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770056867: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770058667: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770060468: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770062269: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770062484: Client fridge-api-simple closed its connection.
+1770062485: mosquitto version 2.0.22 terminating
+1770062485: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770120368: mosquitto version 2.0.22 starting
+1770120368: Config loaded from /mosquitto/config/mosquitto.conf.
+1770120368: Opening ipv4 listen socket on port 1883.
+1770120368: Opening ipv6 listen socket on port 1883.
+1770120368: Opening websockets listen socket on port 9001.
+1770120368: mosquitto version 2.0.22 running
+1770120377: New connection from 172.19.0.3:41863 on port 1883.
+1770120377: New client connected from 172.19.0.3:41863 as fridge-api-simple (p2, c1, k60).
+1770122062: Client fridge-api-simple disconnected.
+1770122065: mosquitto version 2.0.22 terminating
+1770122065: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770122111: mosquitto version 2.0.22 starting
+1770122111: Config loaded from /mosquitto/config/mosquitto.conf.
+1770122111: Opening ipv4 listen socket on port 1883.
+1770122111: Opening ipv6 listen socket on port 1883.
+1770122111: Opening websockets listen socket on port 9001.
+1770122111: mosquitto version 2.0.22 running
+1770122117: New connection from 172.19.0.3:35801 on port 1883.
+1770122117: New client connected from 172.19.0.3:35801 as fridge-api-simple (p2, c1, k60).
+1770123277: Client fridge-api-simple disconnected.
+1770123278: mosquitto version 2.0.22 terminating
+1770123278: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770123656: mosquitto version 2.0.22 starting
+1770123656: Config loaded from /mosquitto/config/mosquitto.conf.
+1770123656: Opening ipv4 listen socket on port 1883.
+1770123656: Opening ipv6 listen socket on port 1883.
+1770123656: Opening websockets listen socket on port 9001.
+1770123656: mosquitto version 2.0.22 running
+1770123660: New connection from 172.19.0.3:33999 on port 1883.
+1770123660: New client connected from 172.19.0.3:33999 as fridge-api-simple (p2, c1, k60).
+1770125456: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770126764: Client fridge-api-simple disconnected.
+1770126766: mosquitto version 2.0.22 terminating
+1770126766: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770126775: mosquitto version 2.0.22 starting
+1770126775: Config loaded from /mosquitto/config/mosquitto.conf.
+1770126775: Opening ipv4 listen socket on port 1883.
+1770126775: Opening ipv6 listen socket on port 1883.
+1770126775: Opening websockets listen socket on port 9001.
+1770126775: mosquitto version 2.0.22 running
+1770126781: New connection from 172.18.0.5:45111 on port 1883.
+1770126781: New client connected from 172.18.0.5:45111 as fridge-api-simple (p2, c1, k60).
+1770127705: New connection from 172.18.0.1:59776 on port 1883.
+1770127705: New client connected from 172.18.0.1:59776 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770128576: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770129869: New connection from 172.18.0.3:38940 on port 1883.
+1770129869: New client connected from 172.18.0.3:38940 as spring-backend-inbound (p2, c1, k60).
+1770130138: Client spring-backend-inbound disconnected.
+1770130175: New connection from 172.18.0.3:52488 on port 1883.
+1770130176: New client connected from 172.18.0.3:52488 as spring-backend-inbound (p2, c1, k60).
+1770130317: Client spring-backend-inbound disconnected.
+1770130376: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770130482: New connection from 172.18.0.3:44118 on port 1883.
+1770130483: New client connected from 172.18.0.3:44118 as spring-backend-inbound (p2, c1, k60).
+1770131038: Client spring-backend-inbound disconnected.
+1770131073: New connection from 172.18.0.3:34132 on port 1883.
+1770131073: New client connected from 172.18.0.3:34132 as spring-backend-inbound (p2, c1, k60).
+1770132177: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770132257: Client spring-backend-inbound disconnected.
+1770132294: New connection from 172.18.0.3:36276 on port 1883.
+1770132294: New client connected from 172.18.0.3:36276 as spring-backend-inbound (p2, c1, k60).
+1770133978: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770135779: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770137580: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770139380: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770141181: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770142982: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770144783: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770145423: Client fridge-api-simple disconnected.
+1770145425: mosquitto version 2.0.22 terminating
+1770145425: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770145430: mosquitto version 2.0.22 starting
+1770145430: Config loaded from /mosquitto/config/mosquitto.conf.
+1770145430: Opening ipv4 listen socket on port 1883.
+1770145430: Opening ipv6 listen socket on port 1883.
+1770145430: Opening websockets listen socket on port 9001.
+1770145430: mosquitto version 2.0.22 running
+1770145430: New connection from 172.18.0.1:43786 on port 1883.
+1770145430: New client connected from 172.18.0.1:43786 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770145435: New connection from 172.18.0.5:40229 on port 1883.
+1770145435: New client connected from 172.18.0.5:40229 as fridge-api-simple (p2, c1, k60).
+1770145444: New connection from 172.18.0.3:55998 on port 1883.
+1770145445: New client connected from 172.18.0.3:55998 as spring-backend-inbound (p2, c1, k60).
+1770145496: Client fridge-api-simple disconnected.
+1770145497: mosquitto version 2.0.22 terminating
+1770145497: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770145601: mosquitto version 2.0.22 starting
+1770145601: Config loaded from /mosquitto/config/mosquitto.conf.
+1770145601: Opening ipv4 listen socket on port 1883.
+1770145601: Opening ipv6 listen socket on port 1883.
+1770145601: Opening websockets listen socket on port 9001.
+1770145601: mosquitto version 2.0.22 running
+1770145602: New connection from 172.18.0.1:34350 on port 1883.
+1770145602: New client connected from 172.18.0.1:34350 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770145605: New connection from 172.18.0.5:42889 on port 1883.
+1770145605: New client connected from 172.18.0.5:42889 as fridge-api-simple (p2, c1, k60).
+1770145642: New connection from 172.18.0.3:54278 on port 1883.
+1770145642: New client connected from 172.18.0.3:54278 as spring-backend-inbound (p2, c1, k60).
+1770145805: Client fridge-api-simple closed its connection.
+1770145806: mosquitto version 2.0.22 terminating
+1770145806: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770145855: mosquitto version 2.0.22 starting
+1770145855: Config loaded from /mosquitto/config/mosquitto.conf.
+1770145855: Opening ipv4 listen socket on port 1883.
+1770145855: Opening ipv6 listen socket on port 1883.
+1770145855: Opening websockets listen socket on port 9001.
+1770145855: mosquitto version 2.0.22 running
+1770145855: New connection from 172.18.0.1:41482 on port 1883.
+1770145855: New client connected from 172.18.0.1:41482 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770145858: New connection from 172.18.0.5:47963 on port 1883.
+1770145858: New client connected from 172.18.0.5:47963 as fridge-api-simple (p2, c1, k60).
+1770145881: New connection from 172.18.0.3:52374 on port 1883.
+1770145881: New client connected from 172.18.0.3:52374 as spring-backend-inbound (p2, c1, k60).
+1770145932: Client fridge-api-simple disconnected.
+1770145933: mosquitto version 2.0.22 terminating
+1770145933: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770145948: mosquitto version 2.0.22 starting
+1770145948: Config loaded from /mosquitto/config/mosquitto.conf.
+1770145948: Opening ipv4 listen socket on port 1883.
+1770145948: Opening ipv6 listen socket on port 1883.
+1770145948: Opening websockets listen socket on port 9001.
+1770145948: mosquitto version 2.0.22 running
+1770145949: New connection from 172.18.0.1:53068 on port 1883.
+1770145949: New client connected from 172.18.0.1:53068 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770145952: New connection from 172.18.0.3:34086 on port 1883.
+1770145952: New connection from 172.18.0.5:56879 on port 1883.
+1770145952: New client connected from 172.18.0.5:56879 as fridge-api-simple (p2, c1, k60).
+1770145952: New client connected from 172.18.0.3:34086 as spring-backend-inbound (p2, c1, k60).
+1770146276: Client fridge-api-simple disconnected.
+1770146276: mosquitto version 2.0.22 terminating
+1770146276: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770146356: mosquitto version 2.0.22 starting
+1770146356: Config loaded from /mosquitto/config/mosquitto.conf.
+1770146356: Opening ipv4 listen socket on port 1883.
+1770146356: Opening ipv6 listen socket on port 1883.
+1770146356: Opening websockets listen socket on port 9001.
+1770146356: mosquitto version 2.0.22 running
+1770146357: New connection from 172.18.0.1:38052 on port 1883.
+1770146357: New client connected from 172.18.0.1:38052 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770146363: New connection from 172.18.0.5:52203 on port 1883.
+1770146363: New client connected from 172.18.0.5:52203 as fridge-api-simple (p2, c1, k60).
+1770146420: New connection from 172.18.0.3:51754 on port 1883.
+1770146421: New client connected from 172.18.0.3:51754 as spring-backend-inbound (p2, c1, k60).
+1770146551: Client fridge-api-simple disconnected.
+1770146555: New connection from 172.18.0.5:59503 on port 1883.
+1770146555: New client connected from 172.18.0.5:59503 as fridge-api-simple (p2, c1, k60).
+1770146589: Client fridge-api-simple closed its connection.
+1770146593: New connection from 172.18.0.5:49683 on port 1883.
+1770146593: New client connected from 172.18.0.5:49683 as fridge-api-simple (p2, c1, k60).
+1770147234: Client mqtt-explorer-c0c57098 disconnected.
+1770147259: Client spring-backend-inbound disconnected.
+1770147259: Client fridge-api-simple disconnected.
+1770147260: mosquitto version 2.0.22 terminating
+1770147260: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770213399: mosquitto version 2.0.22 starting
+1770213399: Config loaded from /mosquitto/config/mosquitto.conf.
+1770213399: Opening ipv4 listen socket on port 1883.
+1770213399: Opening ipv6 listen socket on port 1883.
+1770213399: Opening websockets listen socket on port 9001.
+1770213399: mosquitto version 2.0.22 running
+1770213402: New connection from 172.18.0.3:45643 on port 1883.
+1770213402: New client connected from 172.18.0.3:45643 as fridge-api-simple (p2, c1, k60).
+1770213737: New connection from 172.18.0.1:35718 on port 1883.
+1770213737: New client connected from 172.18.0.1:35718 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770215200: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770215443: New connection from 172.18.0.5:48780 on port 1883.
+1770215444: New client connected from 172.18.0.5:48780 as spring-backend-inbound (p2, c1, k60).
+1770216350: Client fridge-api-simple disconnected.
+1770216352: mosquitto version 2.0.22 terminating
+1770216352: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770216396: mosquitto version 2.0.22 starting
+1770216396: Config loaded from /mosquitto/config/mosquitto.conf.
+1770216396: Opening ipv4 listen socket on port 1883.
+1770216396: Opening ipv6 listen socket on port 1883.
+1770216396: Opening websockets listen socket on port 9001.
+1770216396: mosquitto version 2.0.22 running
+1770216400: New connection from 172.18.0.3:55127 on port 1883.
+1770216400: New client connected from 172.18.0.3:55127 as fridge-api-simple (p2, c1, k60).
+1770216427: New connection from 172.18.0.5:50168 on port 1883.
+1770216428: New client connected from 172.18.0.5:50168 as spring-backend-inbound (p2, c1, k60).
+1770216860: New connection from 172.18.0.1:49288 on port 1883.
+1770216860: New client connected from 172.18.0.1:49288 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770218196: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770219997: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770221798: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770223599: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770225400: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770227201: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770227552: Client fridge-api-simple disconnected.
+1770227553: mosquitto version 2.0.22 terminating
+1770227553: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770227591: mosquitto version 2.0.22 starting
+1770227591: Config loaded from /mosquitto/config/mosquitto.conf.
+1770227591: Opening ipv4 listen socket on port 1883.
+1770227591: Opening ipv6 listen socket on port 1883.
+1770227591: Opening websockets listen socket on port 9001.
+1770227591: mosquitto version 2.0.22 running
+1770227592: New connection from 172.18.0.1:60154 on port 1883.
+1770227592: New client connected from 172.18.0.1:60154 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770227592: New connection from 172.18.0.5:48374 on port 1883.
+1770227593: New client connected from 172.18.0.5:48374 as spring-backend-inbound (p2, c1, k60).
+1770227597: New connection from 172.18.0.3:38881 on port 1883.
+1770227597: New client connected from 172.18.0.3:38881 as fridge-api-simple (p2, c1, k60).
+1770227646: Client spring-backend-inbound disconnected.
+1770227724: New connection from 172.18.0.5:57196 on port 1883.
+1770227724: New client connected from 172.18.0.5:57196 as spring-backend-inbound (p2, c1, k60).
+1770229392: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770231193: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770232994: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770234795: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770234939: Client fridge-api-simple disconnected.
+1770234940: mosquitto version 2.0.22 terminating
+1770234940: Saving in-memory database to /mosquitto/data//mosquitto.db.

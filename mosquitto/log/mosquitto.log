@@ -235,3 +235,220 @@
 1770234939: Client fridge-api-simple disconnected.
 1770234940: mosquitto version 2.0.22 terminating
 1770234940: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770306918: mosquitto version 2.0.22 starting
+1770306918: Config loaded from /mosquitto/config/mosquitto.conf.
+1770306918: Opening ipv4 listen socket on port 1883.
+1770306918: Opening ipv6 listen socket on port 1883.
+1770306918: Opening websockets listen socket on port 9001.
+1770306918: mosquitto version 2.0.22 running
+1770306921: New connection from 172.18.0.3:34041 on port 1883.
+1770306921: New client connected from 172.18.0.3:34041 as fridge-api-simple (p2, c1, k60).
+1770306968: New connection from 172.18.0.5:56148 on port 1883.
+1770306968: New client connected from 172.18.0.5:56148 as spring-backend-inbound (p2, c1, k60).
+1770308719: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770310520: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770312320: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770314121: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770315922: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770317723: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770318782: Client spring-backend-inbound disconnected.
+1770318782: Client fridge-api-simple disconnected.
+1770318784: mosquitto version 2.0.22 terminating
+1770318784: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770498018: mosquitto version 2.0.22 starting
+1770498018: Config loaded from /mosquitto/config/mosquitto.conf.
+1770498018: Opening ipv4 listen socket on port 1883.
+1770498018: Opening ipv6 listen socket on port 1883.
+1770498018: Opening websockets listen socket on port 9001.
+1770498018: mosquitto version 2.0.22 running
+1770498021: New connection from 172.18.0.3:59465 on port 1883.
+1770498021: New client connected from 172.18.0.3:59465 as fridge-api-simple (p2, c1, k60).
+1770498387: Client fridge-api-simple disconnected.
+1770498598: mosquitto version 2.0.22 terminating
+1770498598: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770555288: mosquitto version 2.0.22 starting
+1770555288: Config loaded from /mosquitto/config/mosquitto.conf.
+1770555288: Opening ipv4 listen socket on port 1883.
+1770555288: Opening ipv6 listen socket on port 1883.
+1770555288: Opening websockets listen socket on port 9001.
+1770555288: mosquitto version 2.0.22 running
+1770555734: mosquitto version 2.0.22 terminating
+1770555734: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770556091: mosquitto version 2.0.22 starting
+1770556091: Config loaded from /mosquitto/config/mosquitto.conf.
+1770556091: Opening ipv4 listen socket on port 1883.
+1770556091: Opening ipv6 listen socket on port 1883.
+1770556091: Opening websockets listen socket on port 9001.
+1770556091: mosquitto version 2.0.22 running
+1770556115: New connection from 172.18.0.3:45969 on port 1883.
+1770556115: New client connected from 172.18.0.3:45969 as fridge-api-simple (p2, c1, k60).
+1770556829: Client fridge-api-simple closed its connection.
+1770556830: mosquitto version 2.0.22 terminating
+1770556830: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770557104: mosquitto version 2.0.22 starting
+1770557104: Config loaded from /mosquitto/config/mosquitto.conf.
+1770557104: Opening ipv4 listen socket on port 1883.
+1770557104: Opening ipv6 listen socket on port 1883.
+1770557104: Opening websockets listen socket on port 9001.
+1770557104: mosquitto version 2.0.22 running
+1770557114: New connection from 172.18.0.3:50729 on port 1883.
+1770557114: New client connected from 172.18.0.3:50729 as fridge-api-simple (p2, c1, k60).
+1770558622: Client fridge-api-simple closed its connection.
+1770558623: mosquitto version 2.0.22 terminating
+1770558623: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770558969: mosquitto version 2.0.22 starting
+1770558969: Config loaded from /mosquitto/config/mosquitto.conf.
+1770558969: Opening ipv4 listen socket on port 1883.
+1770558969: Opening ipv6 listen socket on port 1883.
+1770558969: Opening websockets listen socket on port 9001.
+1770558969: mosquitto version 2.0.22 running
+1770558981: New connection from 172.18.0.3:41877 on port 1883.
+1770558981: New client connected from 172.18.0.3:41877 as fridge-api-simple (p2, c1, k60).
+1770560770: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770561288: Client fridge-api-simple disconnected.
+1770561288: mosquitto version 2.0.22 terminating
+1770561288: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770561613: mosquitto version 2.0.22 starting
+1770561613: Config loaded from /mosquitto/config/mosquitto.conf.
+1770561613: Opening ipv4 listen socket on port 1883.
+1770561613: Opening ipv6 listen socket on port 1883.
+1770561613: Opening websockets listen socket on port 9001.
+1770561613: mosquitto version 2.0.22 running
+1770561625: New connection from 172.18.0.3:54341 on port 1883.
+1770561625: New client connected from 172.18.0.3:54341 as fridge-api-simple (p2, c1, k60).
+1770562882: Client fridge-api-simple closed its connection.
+1770562882: mosquitto version 2.0.22 terminating
+1770562882: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770563029: mosquitto version 2.0.22 starting
+1770563029: Config loaded from /mosquitto/config/mosquitto.conf.
+1770563029: Opening ipv4 listen socket on port 1883.
+1770563029: Opening ipv6 listen socket on port 1883.
+1770563029: Opening websockets listen socket on port 9001.
+1770563029: mosquitto version 2.0.22 running
+1770563171: mosquitto version 2.0.22 terminating
+1770563171: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770563321: mosquitto version 2.0.22 starting
+1770563321: Config loaded from /mosquitto/config/mosquitto.conf.
+1770563321: Opening ipv4 listen socket on port 1883.
+1770563321: Opening ipv6 listen socket on port 1883.
+1770563321: Opening websockets listen socket on port 9001.
+1770563321: mosquitto version 2.0.22 running
+1770563328: New connection from 172.18.0.3:39341 on port 1883.
+1770563328: New client connected from 172.18.0.3:39341 as fridge-api-simple (p2, c1, k60).
+1770563382: Client fridge-api-simple disconnected.
+1770563531: mosquitto version 2.0.22 terminating
+1770563531: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770563810: mosquitto version 2.0.22 starting
+1770563810: Config loaded from /mosquitto/config/mosquitto.conf.
+1770563810: Opening ipv4 listen socket on port 1883.
+1770563810: Opening ipv6 listen socket on port 1883.
+1770563810: Opening websockets listen socket on port 9001.
+1770563810: mosquitto version 2.0.22 running
+1770563819: New connection from 172.18.0.3:55473 on port 1883.
+1770563819: New client connected from 172.18.0.3:55473 as fridge-api-simple (p2, c1, k60).
+1770564156: Client fridge-api-simple disconnected.
+1770564157: mosquitto version 2.0.22 terminating
+1770564157: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770564387: mosquitto version 2.0.22 starting
+1770564387: Config loaded from /mosquitto/config/mosquitto.conf.
+1770564387: Opening ipv4 listen socket on port 1883.
+1770564387: Opening ipv6 listen socket on port 1883.
+1770564387: Opening websockets listen socket on port 9001.
+1770564387: mosquitto version 2.0.22 running
+1770564397: New connection from 172.18.0.3:37299 on port 1883.
+1770564397: New client connected from 172.18.0.3:37299 as fridge-api-simple (p2, c1, k60).
+1770564494: New connection from 172.18.0.1:49178 on port 1883.
+1770564494: New client connected from 172.18.0.1:49178 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564782: New connection from 172.18.0.1:53726 on port 1883.
+1770564782: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564782: New client connected from 172.18.0.1:53726 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564783: New connection from 172.18.0.1:53732 on port 1883.
+1770564783: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564783: New client connected from 172.18.0.1:53732 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564784: New connection from 172.18.0.1:53744 on port 1883.
+1770564784: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564784: New client connected from 172.18.0.1:53744 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564785: New connection from 172.18.0.1:53750 on port 1883.
+1770564785: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564785: New client connected from 172.18.0.1:53750 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564786: New connection from 172.18.0.1:53762 on port 1883.
+1770564786: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564786: New client connected from 172.18.0.1:53762 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564787: New connection from 172.18.0.1:53770 on port 1883.
+1770564787: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564787: New client connected from 172.18.0.1:53770 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564788: New connection from 172.18.0.1:53774 on port 1883.
+1770564788: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564788: New client connected from 172.18.0.1:53774 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564789: New connection from 172.18.0.1:53782 on port 1883.
+1770564789: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564789: New client connected from 172.18.0.1:53782 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564790: New connection from 172.18.0.1:53788 on port 1883.
+1770564790: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564790: New client connected from 172.18.0.1:53788 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564791: New connection from 172.18.0.1:34564 on port 1883.
+1770564791: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564791: New client connected from 172.18.0.1:34564 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564792: New connection from 172.18.0.1:34578 on port 1883.
+1770564792: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564792: New client connected from 172.18.0.1:34578 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564793: New connection from 172.18.0.1:34590 on port 1883.
+1770564793: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564793: New client connected from 172.18.0.1:34590 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564794: New connection from 172.18.0.1:34602 on port 1883.
+1770564794: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564794: New client connected from 172.18.0.1:34602 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564795: New connection from 172.18.0.1:34604 on port 1883.
+1770564795: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564795: New client connected from 172.18.0.1:34604 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564796: New connection from 172.18.0.1:34618 on port 1883.
+1770564796: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564796: New client connected from 172.18.0.1:34618 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564797: New connection from 172.18.0.1:34630 on port 1883.
+1770564797: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564797: New client connected from 172.18.0.1:34630 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564798: New connection from 172.18.0.1:34636 on port 1883.
+1770564798: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564798: New client connected from 172.18.0.1:34636 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564799: New connection from 172.18.0.1:34646 on port 1883.
+1770564799: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564799: New client connected from 172.18.0.1:34646 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564800: New connection from 172.18.0.1:34660 on port 1883.
+1770564800: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564800: New client connected from 172.18.0.1:34660 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564801: New connection from 172.18.0.1:56252 on port 1883.
+1770564801: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564801: New client connected from 172.18.0.1:56252 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564802: New connection from 172.18.0.1:56254 on port 1883.
+1770564802: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564802: New client connected from 172.18.0.1:56254 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564803: New connection from 172.18.0.1:56258 on port 1883.
+1770564803: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564803: New client connected from 172.18.0.1:56258 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564804: New connection from 172.18.0.1:56268 on port 1883.
+1770564804: Client mqtt-explorer-c0c57098 already connected, closing old connection.
+1770564804: New client connected from 172.18.0.1:56268 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564805: Client mqtt-explorer-c0c57098 disconnected.
+1770564805: New connection from 172.18.0.1:56270 on port 1883.
+1770564805: New client connected from 172.18.0.1:56270 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770564808: Client mqtt-explorer-c0c57098 disconnected.
+1770564809: New connection from 172.18.0.1:56286 on port 1883.
+1770564809: New client connected from 172.18.0.1:56286 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770566188: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770567989: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770569790: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770571591: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770573392: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770574772: Client fridge-api-simple disconnected.
+1770574774: mosquitto version 2.0.22 terminating
+1770574774: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1770575154: mosquitto version 2.0.22 starting
+1770575154: Config loaded from /mosquitto/config/mosquitto.conf.
+1770575154: Opening ipv4 listen socket on port 1883.
+1770575154: Opening ipv6 listen socket on port 1883.
+1770575154: Opening websockets listen socket on port 9001.
+1770575154: mosquitto version 2.0.22 running
+1770575156: New connection from 172.18.0.1:55044 on port 1883.
+1770575156: New client connected from 172.18.0.1:55044 as mqtt-explorer-c0c57098 (p2, c1, k60).
+1770575165: New connection from 172.18.0.3:53845 on port 1883.
+1770575165: New client connected from 172.18.0.3:53845 as fridge-api-simple (p2, c1, k60).

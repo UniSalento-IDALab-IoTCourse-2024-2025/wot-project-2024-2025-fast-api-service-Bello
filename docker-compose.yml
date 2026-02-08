@@ -24,15 +24,20 @@ services:
       - "8002:8002"
     volumes:
       - ./datasets:/app/datasets
+      - ./autoencoder_model:/app/autoencoder_model
     environment:
+      - PYTHONUNBUFFERED=1
       - MQTT_BROKER=mosquitto
       - MQTT_PORT=1883
+      - MODEL_PATH=autoencoder_model/best_lstm_autoencoder.pt
+      - SCALER_PATH=autoencoder_model/scaler_training.pkl
+      - ANOMALY_THRESHOLD=0.015
     depends_on:
       - mosquitto
     restart: unless-stopped
     networks:
       - shared-net
-    command: uvicorn main:app --host 0.0.0.0 --port 8002
+    command: python main.py
 
 networks:
   shared-net:

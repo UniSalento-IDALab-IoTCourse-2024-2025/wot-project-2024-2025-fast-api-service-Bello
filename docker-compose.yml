@@ -1,10 +1,28 @@
+# =============================================================================
+# Docker Compose - Architettura a Microservizi
+# =============================================================================
+#
+# FLUSSO DATI:
+#
+#   [fridge-streamer]  -->  MQTT (fridge/{vehicle}/telemetry)  -->  [anomaly-detector]
+#        porta 8002              (mosquitto:1883)                      porta 8003
+#                                       |
+#                                       v
+#                              [spring-backend]  -->  WebSocket  -->  [frontend]
+#                                  porta 8081                         porta 5173
+#
+# L'anomaly-detector pubblica su: fridge/{vehicle}/anomalies
+# =============================================================================
+
 version: '3.8'
 
 services:
-  # Broker MQTT
+
+  # ========================
+  # MQTT Broker
+  # ========================
   mosquitto:
     image: eclipse-mosquitto:2
-    container_name: mosquitto
     ports:
       - "1883:1883"
       - "9001:9001"
@@ -13,32 +31,89 @@ services:
       - ./mosquitto/data:/mosquitto/data
       - ./mosquitto/log:/mosquitto/log
     restart: unless-stopped
-    networks:
-      - shared-net
 
-  # Fridge API (Python)
-  fridge-api:
-    build: .
-    container_name: fridge-api
+  # ========================
+  # MongoDB
+  # ========================
+#  mongodb:
+#    image: mongo:7
+#    ports:
+#      - "27017:27017"
+#    volumes:
+#      - mongo-data:/data/db
+#    restart: unless-stopped
+
+  # ========================
+  # Servizio 1: Fridge Streamer (simula i sensori)
+  # ========================
+  fridge-streamer:
+    build:
+      context: ./fridge-streamer
+      dockerfile: Dockerfile
     ports:
       - "8002:8002"
-    volumes:
-      - ./datasets:/app/datasets
-      - ./autoencoder_model:/app/autoencoder_model
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MQTT_BROKER=mosquitto
+      - MQTT_PORT=1883
+      - STREAM_INTERVAL=1.0
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+
+  # ========================
+  # Servizio 2: Anomaly Detector (analizza i dati)
+  # ========================
+  anomaly-detector:
+    build:
+      context: ./anomaly-detector
+      dockerfile: Dockerfile
+    ports:
+      - "8003:8003"
     environment:
       - PYTHONUNBUFFERED=1
       - MQTT_BROKER=mosquitto
       - MQTT_PORT=1883
       - MODEL_PATH=autoencoder_model/best_lstm_autoencoder.pt
       - SCALER_PATH=autoencoder_model/scaler_training.pkl
-      - ANOMALY_THRESHOLD=0.015
+      - ANOMALY_THRESHOLD=0.016
+      - WINDOW_SIZE=30
     depends_on:
       - mosquitto
     restart: unless-stopped
-    networks:
-      - shared-net
-    command: python main.py
 
-networks:
-  shared-net:
-    external: true
+  # ========================
+  # Spring Backend
+  # ========================
+#  spring-backend:
+#    build:
+#      context: ./backend
+#      dockerfile: Dockerfile
+#    ports:
+#      - "8081:8081"
+#    environment:
+#      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/carrier_db
+#      - MQTT_BROKER=mosquitto
+#      - MQTT_PORT=1883
+#      - FRIDGE_API_URL=http://fridge-streamer:8002
+#    depends_on:
+#      - mosquitto
+#      - mongodb
+#      - fridge-streamer
+#    restart: unless-stopped
+
+  # ========================
+  # Frontend React
+  # ========================
+#  frontend:
+#    build:
+#      context: ./frontend
+#      dockerfile: Dockerfile
+#    ports:
+#      - "5173:5173"
+#    depends_on:
+#      - spring-backend
+#    restart: unless-stopped
+
+volumes:
+  mongo-data:

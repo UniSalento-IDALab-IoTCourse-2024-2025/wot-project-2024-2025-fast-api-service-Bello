@@ -22,6 +22,7 @@ services:
   # MQTT Broker
   # ========================
   mosquitto:
+    container_name: mosquitto
     image: eclipse-mosquitto:2
     ports:
       - "1883:1883"
@@ -30,6 +31,8 @@ services:
       - ./mosquitto/config:/mosquitto/config
       - ./mosquitto/data:/mosquitto/data
       - ./mosquitto/log:/mosquitto/log
+    networks:
+      - shared-net
     restart: unless-stopped
 
   # ========================
@@ -47,6 +50,7 @@ services:
   # Servizio 1: Fridge Streamer (simula i sensori)
   # ========================
   fridge-streamer:
+    container_name: fridge-streamer
     build:
       context: ./fridge-streamer
       dockerfile: Dockerfile
@@ -57,6 +61,8 @@ services:
       - MQTT_BROKER=mosquitto
       - MQTT_PORT=1883
       - STREAM_INTERVAL=1.0
+    networks:
+      - shared-net
     depends_on:
       - mosquitto
     restart: unless-stopped
@@ -65,6 +71,7 @@ services:
   # Servizio 2: Anomaly Detector (analizza i dati)
   # ========================
   anomaly-detector:
+    container_name: anomaly-detector
     build:
       context: ./anomaly-detector
       dockerfile: Dockerfile
@@ -78,6 +85,8 @@ services:
       - SCALER_PATH=autoencoder_model/scaler_training.pkl
       - ANOMALY_THRESHOLD=0.016
       - WINDOW_SIZE=30
+    networks:
+      - shared-net
     depends_on:
       - mosquitto
     restart: unless-stopped
@@ -117,3 +126,6 @@ services:
 
 volumes:
   mongo-data:
+networks:
+  shared-net:
+    external: true

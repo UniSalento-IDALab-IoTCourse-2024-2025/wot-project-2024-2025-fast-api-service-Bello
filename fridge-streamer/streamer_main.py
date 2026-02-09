@@ -114,7 +114,7 @@ class DataStreamer:
                 }
 
         # Carica il dataset
-        csv_path = DATASETS_DIR / "stream_fridge_fault_timeseries_dataset.csv"
+        csv_path = DATASETS_DIR / f"{self.vehicle_name}.csv"
         if not csv_path.exists():
             return {
                 "success": False,

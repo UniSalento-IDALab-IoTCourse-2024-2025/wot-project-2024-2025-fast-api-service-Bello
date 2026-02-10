@@ -112,9 +112,8 @@ class DataStreamer:
                     "success": False,
                     "message": "Impossibile connettersi al broker MQTT"
                 }
-
-        # Carica il dataset
-        csv_path = DATASETS_DIR / f"{self.vehicle_name}.csv"
+        csv_path = DATASETS_DIR / f"{vehicle_name}.csv"
+        self.vehicle_name = vehicle_name
         if not csv_path.exists():
             return {
                 "success": False,

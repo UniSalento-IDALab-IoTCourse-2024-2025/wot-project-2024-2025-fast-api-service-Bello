@@ -81,7 +81,7 @@ services:
       - PYTHONUNBUFFERED=1
       - MQTT_BROKER=mosquitto
       - MQTT_PORT=1883
-      - MODEL_PATH=autoencoder_model/best_lstm_autoencoder.pt
+      - MODEL_PATH=autoencoder_model/30_lstm_autoencoder.pt
       - SCALER_PATH=autoencoder_model/scaler_training.pkl
       - ANOMALY_THRESHOLD=0.016
       - WINDOW_SIZE=30

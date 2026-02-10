@@ -28,7 +28,7 @@ import paho.mqtt.client as mqtt
 
 MQTT_BROKER = os.getenv("MQTT_BROKER", "localhost")
 MQTT_PORT = int(os.getenv("MQTT_PORT", "1883"))
-MODEL_PATH = os.getenv("MODEL_PATH", "autoencoder_model/best_lstm_autoencoder.pt")
+MODEL_PATH = os.getenv("MODEL_PATH", "autoencoder_model/30_lstm_autoencoder.pt")
 SCALER_PATH = os.getenv("SCALER_PATH", "autoencoder_model/scaler_training.pkl")
 ANOMALY_THRESHOLD = float(os.getenv("ANOMALY_THRESHOLD", "0.016"))
 WINDOW_SIZE = int(os.getenv("WINDOW_SIZE", "30"))

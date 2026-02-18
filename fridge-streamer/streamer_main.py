@@ -2,7 +2,7 @@
 Fridge Streamer Service
 =======================
 Simula i sensori del frigorifero: legge dati da CSV e li pubblica su MQTT.
-Questo servizio NON fa anomaly detection - è solo il "produttore" di dati.
+Questo servizio NON fa anomaly detection - Ã¨ solo il "produttore" di dati.
 
 Topic MQTT: fridge/{vehicle_name}/telemetry
 """
@@ -19,7 +19,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from typing import Optional
 import paho.mqtt.client as mqtt
+from pydantic import BaseModel
 
+# --- Nuovo modello body ---
+class InfoSimulationDTO(BaseModel):
+    vehicleName: str
+    idTrip: str
 
 # =============================================================================
 # CONFIGURAZIONE
@@ -51,10 +56,10 @@ def connect_mqtt():
         mqtt_client.connect(MQTT_BROKER, MQTT_PORT, 60)
         mqtt_client.loop_start()
         mqtt_connected = True
-        print(f"✅ MQTT connesso a {MQTT_BROKER}:{MQTT_PORT}")
+        print(f"âœ… MQTT connesso a {MQTT_BROKER}:{MQTT_PORT}")
         return True
     except Exception as e:
-        print(f"❌ Errore connessione MQTT: {e}")
+        print(f"Errore connessione MQTT: {e}")
         return False
 
 
@@ -66,7 +71,7 @@ def disconnect_mqtt():
         mqtt_client.loop_stop()
         mqtt_client.disconnect()
         mqtt_connected = False
-        print("🔌 MQTT disconnesso")
+        print("ðŸ”Œ MQTT disconnesso")
 
 
 def publish_message(topic: str, data: dict):
@@ -82,55 +87,51 @@ def publish_message(topic: str, data: dict):
 
 
 # =============================================================================
+# FEATURE SELECTION
+# =============================================================================
+
+SELECTED_FEATURES = [
+    "T_amb", "T_set", "T_cab_meas", "T_evap_sat", "T_cond_sat",
+    "P_suc_bar", "P_dis_bar", "N_comp_Hz", "SH_K", "P_comp_W",
+    "Q_evap_W", "COP", "door_open", "defrost_on", "valve_open"
+]
+
+
+# =============================================================================
 # DATA STREAMER (solo lettura CSV e pubblicazione MQTT)
 # =============================================================================
 
 class DataStreamer:
-    """Legge un CSV riga per riga e pubblica su MQTT, simulando sensori reali."""
-
     def __init__(self):
         self.running = False
         self.vehicle_name: Optional[str] = None
+        self.id_trip: Optional[str] = None  # <-- AGGIUNTO
         self.current_row = 0
         self.total_rows = 0
         self.thread: Optional[threading.Thread] = None
         self.stop_event = threading.Event()
         self.df: Optional[pd.DataFrame] = None
 
-    def start(self, vehicle_name: str) -> dict:
-        """Avvia lo streaming per un veicolo."""
-
+    def start(self, vehicle_name: str, id_trip: str) -> dict:
         if self.running:
-            return {
-                "success": False,
-                "message": f"Stream già attivo per {self.vehicle_name}. Fermalo prima."
-            }
+            return {"success": False, "message": f"Stream già attivo per {self.vehicle_name}. Fermalo prima."}
 
         if not mqtt_connected:
             if not connect_mqtt():
-                return {
-                    "success": False,
-                    "message": "Impossibile connettersi al broker MQTT"
-                }
+                return {"success": False, "message": "Impossibile connettersi al broker MQTT"}
+
         csv_path = DATASETS_DIR / f"{vehicle_name}.csv"
-        self.vehicle_name = vehicle_name
         if not csv_path.exists():
-            return {
-                "success": False,
-                "message": f"Dataset non trovato: {csv_path}"
-            }
+            return {"success": False, "message": f"Dataset non trovato: {csv_path}"}
 
         try:
             self.df = pd.read_csv(csv_path)
             self.total_rows = len(self.df)
         except Exception as e:
-            return {
-                "success": False,
-                "message": f"Errore lettura CSV: {e}"
-            }
+            return {"success": False, "message": f"Errore lettura CSV: {e}"}
 
-        # Avvia thread
         self.vehicle_name = vehicle_name
+        self.id_trip = id_trip
         self.current_row = 0
         self.running = True
         self.stop_event.clear()
@@ -138,11 +139,7 @@ class DataStreamer:
         self.thread = threading.Thread(target=self._stream_loop, daemon=True)
         self.thread.start()
 
-        return {
-            "success": True,
-            "message": f"Stream avviato per {vehicle_name}",
-            "total_rows": self.total_rows
-        }
+        return {"success": True, "message": f"Stream avviato per {vehicle_name}", "total_rows": self.total_rows}
 
     def stop(self) -> dict:
         """Ferma lo streaming."""
@@ -179,44 +176,33 @@ class DataStreamer:
         }
 
     def _stream_loop(self):
-        """Loop principale: legge CSV e pubblica su MQTT."""
-
-        print(f"🔄 Stream PARTITO per {self.vehicle_name}")
-        print(f"   Total rows: {self.total_rows}")
-        print(f"   Intervallo: {STREAM_INTERVAL}s")
-
         topic = f"fridge/{self.vehicle_name}/telemetry"
 
         while not self.stop_event.is_set() and self.current_row < self.total_rows:
-            # Leggi riga corrente
-            row = self.df.iloc[self.current_row].to_dict()
+            full_row = self.df.iloc[self.current_row].to_dict()
+            row = {k: full_row[k] for k in SELECTED_FEATURES if k in full_row}
 
-            # Aggiungi metadata
             row["vehicle_name"] = self.vehicle_name
+            row["id_trip"] = self.id_trip          # <-- AGGIUNTO
             row["timestamp"] = datetime.now().isoformat()
             row["row_index"] = self.current_row
             row["stream_status"] = "running"
 
-            # Pubblica su MQTT
             publish_message(topic, row)
-
-            print(f"📤 [{self.vehicle_name}] Riga {self.current_row + 1}/{self.total_rows}")
+            print(f"[{self.vehicle_name}] Riga {self.current_row + 1}/{self.total_rows}")
 
             self.current_row += 1
             time.sleep(STREAM_INTERVAL)
 
-        # Fine dataset → Invia messaggio di completamento
         if self.current_row >= self.total_rows:
-            print(f"✅ [{self.vehicle_name}] Dataset completato!")
-
             end_message = {
                 "vehicle_name": self.vehicle_name,
+                "id_trip": self.id_trip,
                 "timestamp": datetime.now().isoformat(),
                 "stream_status": "completed",
                 "total_rows": self.total_rows,
                 "message": "Stream completed - all data sent"
             }
-
             publish_message(topic, end_message)
             self.running = False
 
@@ -231,14 +217,14 @@ streamer = DataStreamer()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Startup e shutdown."""
-    print("🚀 Avvio Fridge Streamer...")
+    print("Avvio Fridge Streamer...")
     connect_mqtt()
-    print("✅ Fridge Streamer pronto!")
+    print("Fridge Streamer pronto!")
     yield
-    print("🛑 Chiusura Fridge Streamer...")
+    print("Chiusura Fridge Streamer...")
     streamer.stop()
     disconnect_mqtt()
-    print("✅ Fridge Streamer chiuso!")
+    print("Fridge Streamer chiuso!")
 
 
 app = FastAPI(
@@ -256,7 +242,7 @@ def root():
         "description": "Simula i sensori, pubblica su MQTT",
         "mqtt_topic": "fridge/{vehicle_name}/telemetry",
         "endpoints": {
-            "POST /stream/start/{vehicle_name}": "Avvia stream",
+            "POST /stream/start": "Avvia stream (body: {vehicleName, idTrip})",
             "POST /stream/stop": "Ferma stream",
             "GET /stream/status": "Stato stream",
             "GET /datasets": "Lista dataset disponibili"
@@ -264,9 +250,9 @@ def root():
     }
 
 
-@app.post("/stream/start/{vehicle_name}")
-def start_stream(vehicle_name: str):
-    result = streamer.start(vehicle_name)
+@app.post("/stream/start")
+def start_stream(info: InfoSimulationDTO):
+    result = streamer.start(info.vehicleName, info.idTrip)
     if not result["success"]:
         raise HTTPException(status_code=400, detail=result["message"])
     return result

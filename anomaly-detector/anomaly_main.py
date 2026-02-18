@@ -318,6 +318,7 @@ class AnomalyDetectorService:
             # Estrai vehicle_name dal topic: fridge/{vehicle_name}/telemetry
             topic_parts = msg.topic.split("/")
             vehicle_name = topic_parts[1] if len(topic_parts) >= 2 else "unknown"
+            id_trip = data.get("id_trip", None)
 
             # Controlla se lo stream è completato
             if data.get("stream_status") == "completed":
@@ -349,6 +350,7 @@ class AnomalyDetectorService:
 
                 anomaly_message = {
                     "vehicle_name": vehicle_name,
+                    "id_trip": id_trip,
                     "timestamp": datetime.now().isoformat(),
                     "row_index": result.get('row_index', -1),
                     "reconstruction_error": result['reconstruction_error'],

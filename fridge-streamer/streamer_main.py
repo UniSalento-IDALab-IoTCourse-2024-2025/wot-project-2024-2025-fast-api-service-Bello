@@ -19,12 +19,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from typing import Optional
 import paho.mqtt.client as mqtt
-from pydantic import BaseModel
-
-# --- Nuovo modello body ---
-class InfoSimulationDTO(BaseModel):
-    vehicleName: str
-    idTrip: str
 
 # =============================================================================
 # CONFIGURAZIONE
@@ -105,14 +99,13 @@ class DataStreamer:
     def __init__(self):
         self.running = False
         self.vehicle_name: Optional[str] = None
-        self.id_trip: Optional[str] = None  # <-- AGGIUNTO
         self.current_row = 0
         self.total_rows = 0
         self.thread: Optional[threading.Thread] = None
         self.stop_event = threading.Event()
         self.df: Optional[pd.DataFrame] = None
 
-    def start(self, vehicle_name: str, id_trip: str) -> dict:
+    def start(self, vehicle_name: str) -> dict:
         if self.running:
             return {"success": False, "message": f"Stream già attivo per {self.vehicle_name}. Fermalo prima."}
 
@@ -131,7 +124,6 @@ class DataStreamer:
             return {"success": False, "message": f"Errore lettura CSV: {e}"}
 
         self.vehicle_name = vehicle_name
-        self.id_trip = id_trip
         self.current_row = 0
         self.running = True
         self.stop_event.clear()
@@ -183,7 +175,6 @@ class DataStreamer:
             row = {k: full_row[k] for k in SELECTED_FEATURES if k in full_row}
 
             row["vehicle_name"] = self.vehicle_name
-            row["id_trip"] = self.id_trip          # <-- AGGIUNTO
             row["timestamp"] = datetime.now().isoformat()
             row["row_index"] = self.current_row
             row["stream_status"] = "running"
@@ -197,7 +188,6 @@ class DataStreamer:
         if self.current_row >= self.total_rows:
             end_message = {
                 "vehicle_name": self.vehicle_name,
-                "id_trip": self.id_trip,
                 "timestamp": datetime.now().isoformat(),
                 "stream_status": "completed",
                 "total_rows": self.total_rows,
@@ -242,7 +232,7 @@ def root():
         "description": "Simula i sensori, pubblica su MQTT",
         "mqtt_topic": "fridge/{vehicle_name}/telemetry",
         "endpoints": {
-            "POST /stream/start": "Avvia stream (body: {vehicleName, idTrip})",
+            "POST /stream/start/{vehicle_name}": "Avvia stream",
             "POST /stream/stop": "Ferma stream",
             "GET /stream/status": "Stato stream",
             "GET /datasets": "Lista dataset disponibili"
@@ -250,9 +240,9 @@ def root():
     }
 
 
-@app.post("/stream/start")
-def start_stream(info: InfoSimulationDTO):
-    result = streamer.start(info.vehicleName, info.idTrip)
+@app.post("/stream/start/{vehicle_name}")
+def start_stream(vehicle_name: str):
+    result = streamer.start(vehicle_name)
     if not result["success"]:
         raise HTTPException(status_code=400, detail=result["message"])
     return result

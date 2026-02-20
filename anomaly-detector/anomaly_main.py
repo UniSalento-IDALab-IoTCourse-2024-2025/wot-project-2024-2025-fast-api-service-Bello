@@ -318,7 +318,6 @@ class AnomalyDetectorService:
             # Estrai vehicle_name dal topic: fridge/{vehicle_name}/telemetry
             topic_parts = msg.topic.split("/")
             vehicle_name = topic_parts[1] if len(topic_parts) >= 2 else "unknown"
-            id_trip = data.get("id_trip", None)
 
             # Controlla se lo stream è completato
             if data.get("stream_status") == "completed":
@@ -349,19 +348,18 @@ class AnomalyDetectorService:
                 anomaly_topic = f"fridge/{vehicle_name}/anomalies"
 
                 anomaly_message = {
-                    "vehicle_name": vehicle_name,
-                    "id_trip": id_trip,
+                    "vehicleName": vehicle_name,
                     "timestamp": datetime.now().isoformat(),
-                    "row_index": result.get('row_index', -1),
-                    "reconstruction_error": result['reconstruction_error'],
-                    "is_anomaly": result['is_anomaly'],
-                    "anomaly_counter": result['anomaly_counter'],
-                    "normal_counter": result['normal_counter'],
-                    "anomaly_detected": result['anomaly_detected']
+                    "rowIndex": result.get('row_index', -1),
+                    "reconstructionError": result['reconstruction_error'],
+                    "isAnomaly": result['is_anomaly'],
+                    "anomalyCounter": result['anomaly_counter'],
+                    "normalCounter": result['normal_counter'],
+                    "anomalyDetected": result['anomaly_detected']
                 }
 
                 if result.get('message'):
-                    anomaly_message['alert_message'] = result['message']
+                    anomaly_message['alertMessage'] = result['message']
 
                 client.publish(anomaly_topic, json.dumps(anomaly_message))
 

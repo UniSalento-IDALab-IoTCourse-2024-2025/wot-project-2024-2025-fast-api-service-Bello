@@ -48,17 +48,22 @@ class LSTMAutoencoder(nn.Module):
                                num_layers=1, batch_first=True)
         self.fc_latent = nn.Linear(hidden_size, latent_size)
         self.fc_hidden = nn.Linear(latent_size, hidden_size)
-        self.decoder = nn.LSTM(input_size=hidden_size, hidden_size=n_features,
+        self.fc_cell = nn.Linear(latent_size, hidden_size)
+        self.decoder = nn.LSTM(input_size=n_features, hidden_size=hidden_size,
                                num_layers=1, batch_first=True)
+        self.output_layer = nn.Linear(hidden_size, n_features)
 
     def forward(self, x):
         out_enc, (h, c) = self.encoder(x)
-        z = self.fc_latent(out_enc[:, -1, :])
-        h_dec = self.fc_hidden(z)
-        h_dec = h_dec.unsqueeze(1)
-        h_dec = h_dec.repeat(1, x.size(1), 1)
-        out_dec, _ = self.decoder(h_dec)
-        return out_dec
+        h_last = h[-1]
+        z = self.fc_latent(h_last)
+        h_dec = self.fc_hidden(z).unsqueeze(0)
+        c_dec = self.fc_cell(z).unsqueeze(0)
+        batch_size, seq_len, n_feats = x.size()
+        decoder_input = torch.zeros(batch_size, seq_len, n_feats, device=x.device)
+        out_dec, _ = self.decoder(decoder_input, (h_dec, c_dec))
+        out = self.output_layer(out_dec)
+        return out
 
 
 # =============================================================================
@@ -138,9 +143,7 @@ class VehicleAnomalyDetector:
         self.data_buffer.append(features)
 
         result = {
-            'vehicle_name': message.get('vehicle_name', 'unknown'),
             'row_index': message.get('row_index', -1),
-            'timestamp': datetime.now().isoformat(),
             'reconstruction_error': None,
             'is_anomaly': None,
             'anomaly_counter': self.anomaly_counter,
@@ -149,14 +152,16 @@ class VehicleAnomalyDetector:
             'message': None
         }
 
-        # Non abbiamo ancora una finestra completa
+        # Buffer non ancora pieno
         if len(self.data_buffer) < self.window_size:
             result['message'] = f"Buffer: {len(self.data_buffer)}/{self.window_size}"
             return result
 
-        # Sliding window
-        self.data_buffer.pop(0)
+        # Buffer pieno → sliding window: rimuovi il più vecchio se eccede
+        if len(self.data_buffer) > self.window_size:
+            self.data_buffer.pop(0)
 
+        # Forward pass
         try:
             window_array = np.array(self.data_buffer, dtype=np.float32)
             window_tensor = torch.tensor(window_array).unsqueeze(0).to(self.device)
@@ -178,18 +183,18 @@ class VehicleAnomalyDetector:
         if is_anomaly == 1:
             self.anomaly_counter += 1
             self.normal_counter = 0
-
             if self.anomaly_counter > self.anomaly_threshold and not self.anomaly_detected:
                 self.anomaly_detected = True
-                result['message'] = f"🚨 Anomalia rilevata per {message.get('vehicle_name')}! (counter: {self.anomaly_counter})"
+                result[
+                    'message'] = f"🚨 Anomalia rilevata per {message.get('vehicle_name')}! (counter: {self.anomaly_counter})"
                 print(result['message'])
         else:
             self.normal_counter += 1
             self.anomaly_counter = 0
-
             if self.normal_counter > self.normal_threshold and self.anomaly_detected:
                 self.anomaly_detected = False
-                result['message'] = f"✅ Tutto normale per {message.get('vehicle_name')} (counter: {self.normal_counter})"
+                result[
+                    'message'] = f"✅ Tutto normale per {message.get('vehicle_name')} (counter: {self.normal_counter})"
                 print(result['message'])
 
         result['anomaly_counter'] = self.anomaly_counter

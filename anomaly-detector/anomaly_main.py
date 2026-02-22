@@ -15,12 +15,11 @@ import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
-from datetime import datetime
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from typing import Optional, Dict
 import paho.mqtt.client as mqtt
-
+from datetime import datetime, timezone
 
 # =============================================================================
 # CONFIGURAZIONE
@@ -186,7 +185,7 @@ class VehicleAnomalyDetector:
             if self.anomaly_counter > self.anomaly_threshold and not self.anomaly_detected:
                 self.anomaly_detected = True
                 result[
-                    'message'] = f"🚨 Anomalia rilevata per {message.get('vehicle_name')}! (counter: {self.anomaly_counter})"
+                    'message'] = f"🚨 Anomalia rilevata per {message.get('vehicle_name')}!"
                 print(result['message'])
         else:
             self.normal_counter += 1
@@ -354,7 +353,7 @@ class AnomalyDetectorService:
 
                 anomaly_message = {
                     "vehicleName": vehicle_name,
-                    "timestamp": datetime.now().isoformat(),
+                    "timestamp": datetime.now(timezone.utc).isoformat(),
                     "rowIndex": result.get('row_index', -1),
                     "reconstructionError": result['reconstruction_error'],
                     "isAnomaly": result['is_anomaly'],

@@ -13,13 +13,12 @@ import os
 import threading
 import pandas as pd
 import numpy as np
-from datetime import datetime
 from pathlib import Path
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from typing import Optional
 import paho.mqtt.client as mqtt
-
+from datetime import datetime, timezone
 # =============================================================================
 # CONFIGURAZIONE
 # =============================================================================
@@ -188,7 +187,7 @@ class DataStreamer:
         if self.current_row >= self.total_rows:
             end_message = {
                 "vehicle_name": self.vehicle_name,
-                "timestamp": datetime.now().isoformat(),
+                "timestamp": datetime.now(timezone.utc).isoformat(),
                 "stream_status": "completed",
                 "total_rows": self.total_rows,
                 "message": "Stream completed - all data sent"

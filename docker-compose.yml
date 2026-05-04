@@ -8,8 +8,8 @@
 #        porta 8002              (mosquitto:1883)                      porta 8003
 #                                       |
 #                                       v
-#                              [spring-backend]  -->  WebSocket  -->  [frontend]
-#                                  porta 8081                         porta 5173
+#                              [spring-backend]  -->   -->  [frontend]
+#                                  porta 8081
 #
 # L'anomaly-detector pubblica su: fridge/{vehicle}/anomalies
 # =============================================================================
@@ -35,25 +35,13 @@ services:
       - shared-net
     restart: unless-stopped
 
-  # ========================
-  # MongoDB
-  # ========================
-#  mongodb:
-#    image: mongo:7
-#    ports:
-#      - "27017:27017"
-#    volumes:
-#      - mongo-data:/data/db
-#    restart: unless-stopped
 
   # ========================
   # Servizio 1: Fridge Streamer (simula i sensori)
   # ========================
   fridge-streamer:
     container_name: fridge-streamer
-    build:
-      context: ./fridge-streamer
-      dockerfile: Dockerfile
+    image: antoniobello09/fridge-streamer:1.0.0
     ports:
       - "8002:8002"
     environment:
@@ -72,9 +60,7 @@ services:
   # ========================
   anomaly-detector:
     container_name: anomaly-detector
-    build:
-      context: ./anomaly-detector
-      dockerfile: Dockerfile
+    image: antoniobello09/anomaly-detector:1.0.0
     ports:
       - "8003:8003"
     environment:
@@ -90,39 +76,6 @@ services:
     depends_on:
       - mosquitto
     restart: unless-stopped
-
-  # ========================
-  # Spring Backend
-  # ========================
-#  spring-backend:
-#    build:
-#      context: ./backend
-#      dockerfile: Dockerfile
-#    ports:
-#      - "8081:8081"
-#    environment:
-#      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/carrier_db
-#      - MQTT_BROKER=mosquitto
-#      - MQTT_PORT=1883
-#      - FRIDGE_API_URL=http://fridge-streamer:8002
-#    depends_on:
-#      - mosquitto
-#      - mongodb
-#      - fridge-streamer
-#    restart: unless-stopped
-
-  # ========================
-  # Frontend React
-  # ========================
-#  frontend:
-#    build:
-#      context: ./frontend
-#      dockerfile: Dockerfile
-#    ports:
-#      - "5173:5173"
-#    depends_on:
-#      - spring-backend
-#    restart: unless-stopped
 
 volumes:
   mongo-data:

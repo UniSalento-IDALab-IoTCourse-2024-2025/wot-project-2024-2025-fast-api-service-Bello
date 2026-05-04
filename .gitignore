@@ -1,0 +1,13 @@
+# Mosquitto runtime files
+mosquitto/data/mosquitto.db
+mosquitto/log/mosquitto.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# IDE
+.idea/
+.vscode/

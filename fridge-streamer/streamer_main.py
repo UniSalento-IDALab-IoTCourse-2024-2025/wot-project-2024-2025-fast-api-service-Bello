@@ -2,7 +2,7 @@
 Fridge Streamer Service
 =======================
 Simula i sensori del frigorifero: legge dati da CSV e li pubblica su MQTT.
-Questo servizio NON fa anomaly detection - Ã¨ solo il "produttore" di dati.
+Questo servizio NON fa anomaly detection - è solo il "produttore" di dati.
 
 Topic MQTT: fridge/{vehicle_name}/telemetry
 """
@@ -18,7 +18,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from typing import Optional
 import paho.mqtt.client as mqtt
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 # =============================================================================
 # CONFIGURAZIONE
 # =============================================================================
@@ -49,7 +49,7 @@ def connect_mqtt():
         mqtt_client.connect(MQTT_BROKER, MQTT_PORT, 60)
         mqtt_client.loop_start()
         mqtt_connected = True
-        print(f"âœ… MQTT connesso a {MQTT_BROKER}:{MQTT_PORT}")
+        print(f"✅ MQTT connesso a {MQTT_BROKER}:{MQTT_PORT}")
         return True
     except Exception as e:
         print(f"Errore connessione MQTT: {e}")
@@ -64,7 +64,7 @@ def disconnect_mqtt():
         mqtt_client.loop_stop()
         mqtt_client.disconnect()
         mqtt_connected = False
-        print("ðŸ”Œ MQTT disconnesso")
+        print("🔌 MQTT disconnesso")
 
 
 def publish_message(topic: str, data: dict):
@@ -103,6 +103,7 @@ class DataStreamer:
         self.thread: Optional[threading.Thread] = None
         self.stop_event = threading.Event()
         self.df: Optional[pd.DataFrame] = None
+        self.start_time: Optional[datetime] = None
 
     def start(self, vehicle_name: str) -> dict:
         if self.running:
@@ -126,6 +127,7 @@ class DataStreamer:
         self.current_row = 0
         self.running = True
         self.stop_event.clear()
+        self.start_time = datetime.now(timezone.utc)
 
         self.thread = threading.Thread(target=self._stream_loop, daemon=True)
         self.thread.start()
@@ -150,6 +152,7 @@ class DataStreamer:
         vehicle = self.vehicle_name
         self.vehicle_name = None
         self.df = None
+        self.start_time = None
 
         return {
             "success": True,
@@ -173,8 +176,10 @@ class DataStreamer:
             full_row = self.df.iloc[self.current_row].to_dict()
             row = {k: full_row[k] for k in SELECTED_FEATURES if k in full_row}
 
+            # Timestamp simulato: incremento di 1 minuto per riga
+            simulated_ts = self.start_time + timedelta(minutes=self.current_row)
             row["vehicle_name"] = self.vehicle_name
-            row["timestamp"] = datetime.now().isoformat()
+            row["timestamp"] = simulated_ts.isoformat()
             row["row_index"] = self.current_row
             row["stream_status"] = "running"
 
@@ -185,9 +190,10 @@ class DataStreamer:
             time.sleep(STREAM_INTERVAL)
 
         if self.current_row >= self.total_rows:
+            simulated_end_ts = self.start_time + timedelta(minutes=self.current_row)
             end_message = {
                 "vehicle_name": self.vehicle_name,
-                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "timestamp": simulated_end_ts.isoformat(),
                 "stream_status": "completed",
                 "total_rows": self.total_rows,
                 "message": "Stream completed - all data sent"

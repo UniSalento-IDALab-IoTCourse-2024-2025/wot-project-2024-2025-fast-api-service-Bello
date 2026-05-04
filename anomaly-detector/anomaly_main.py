@@ -41,7 +41,7 @@ print(f"🖥️  Device: {DEVICE}")
 # =============================================================================
 
 class LSTMAutoencoder(nn.Module):
-    def __init__(self, n_features, hidden_size=16, latent_size=8):
+    def __init__(self, n_features, hidden_size=32, latent_size=8):
         super(LSTMAutoencoder, self).__init__()
         self.encoder = nn.LSTM(input_size=n_features, hidden_size=hidden_size,
                                num_layers=1, batch_first=True)
@@ -353,7 +353,7 @@ class AnomalyDetectorService:
 
                 anomaly_message = {
                     "vehicleName": vehicle_name,
-                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "timestamp": data.get("timestamp", datetime.now(timezone.utc).isoformat()),
                     "rowIndex": result.get('row_index', -1),
                     "reconstructionError": result['reconstruction_error'],
                     "isAnomaly": result['is_anomaly'],

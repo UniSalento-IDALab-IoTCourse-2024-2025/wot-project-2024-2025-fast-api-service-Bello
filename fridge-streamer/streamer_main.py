@@ -8,11 +8,11 @@ Topic MQTT: fridge/{vehicle_name}/telemetry
 """
 
 import json
+import math
 import time
 import os
 import threading
 import pandas as pd
-import numpy as np
 from pathlib import Path
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
@@ -72,7 +72,7 @@ def publish_message(topic: str, data: dict):
     if mqtt_client and mqtt_connected:
         # Gestisce NaN da pandas
         cleaned = {
-            k: (None if isinstance(v, float) and (np.isnan(v) or np.isinf(v)) else v)
+            k: (None if isinstance(v, float) and (math.isnan(v) or math.isinf(v)) else v)
             for k, v in data.items()
         }
         payload = json.dumps(cleaned)
